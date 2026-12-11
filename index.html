@@ -308,43 +308,38 @@ body.scene-ready .sky-fallback { opacity: 0; transition: opacity 1s; }
 .level.acc { border-color: rgba(255, 200, 69, .45); background: rgba(255, 200, 69, .07); }
 
 /* ---------- courses ---------- */
-.courses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; }
-.course { padding: .95rem 1rem; border-radius: 16px; background: rgba(255, 255, 255, .045); border: 1px solid rgba(150, 205, 255, .12); display: grid; align-content: start; gap: .4rem; position: relative; overflow: hidden; }
-.course::after { content: ''; position: absolute; right: -30px; top: -30px; width: 90px; height: 90px; border-radius: 50%; background: var(--acc); opacity: .16; filter: blur(8px); }
-.course .ct { display: flex; justify-content: space-between; gap: .4rem; }
-.course .tg { font: 600 .64rem var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--acc); }
-.course .ln { font: 500 .64rem var(--mono); color: var(--muted); }
-.course h3 { font-size: 1.02rem; line-height: 1.2; }
-.course p { font-size: .76rem; line-height: 1.38; color: #c9dbeb; }
-.course .who { font: 500 .64rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: #9fc6e6; margin-top: .2rem; }
-.course.feature { background: linear-gradient(140deg, rgba(255, 200, 69, .14), rgba(255, 255, 255, .03)); border-color: rgba(255, 200, 69, .4); }
+.courses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.course { padding: 1rem 1.1rem; border-radius: 16px; background: rgba(255, 255, 255, .045); border: 1px solid rgba(150, 205, 255, .12); display: grid; align-content: start; gap: .55rem; position: relative; overflow: hidden; }
+.course::after { content: ''; position: absolute; z-index: 0; right: -30px; top: -30px; width: 90px; height: 90px; border-radius: 50%; background: var(--acc); opacity: .16; filter: blur(8px); pointer-events: none; }
+.course-head { display: flex; align-items: center; gap: .7rem; position: relative; z-index: 1; }
+.course-icon { display: grid; flex: 0 0 2.5rem; width: 2.5rem; height: 2.5rem; place-items: center; border: 1px solid rgba(255, 255, 255, .12); border-radius: .8rem; color: var(--acc); background: rgba(255, 255, 255, .07); }
+.course-icon svg { width: 1.45rem; height: 1.45rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.course h3 { font-size: 1.02rem; line-height: 1.22; }
+.course p { position: relative; z-index: 1; font-size: .82rem; line-height: 1.45; color: #c9dbeb; }
 
 /* ---------- calendar ---------- */
-.cal-legend { display: flex; flex-wrap: wrap; gap: .4rem .8rem; font-size: .76rem; color: #cfe0f0; }
-.cal-legend span { display: inline-flex; align-items: center; gap: .35rem; }
-.cal-legend b { font: 600 .7rem var(--mono); color: var(--muted); }
-.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--c); }
 .cal-wrap { display: grid; grid-template-columns: 1fr 15.5rem; gap: 1rem; }
-.months { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.months { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
 .month h3 { font-size: .95rem; margin-bottom: .45rem; }
 .dow, .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
 .dow span { font: 500 .58rem var(--mono); color: var(--soft); text-align: center; text-transform: uppercase; }
 .cell { aspect-ratio: 1; border-radius: 7px; display: grid; place-items: center; font-size: .7rem; color: #8fa8c0; background: rgba(255, 255, 255, .025); border: 1px solid transparent; position: relative; padding: 0; }
 .cell.blank { background: none; }
 .cell.has { color: #fff; font-weight: 700; background: rgba(255, 255, 255, .08); cursor: pointer; }
+.cell.has::after { content: ''; position: absolute; bottom: 3px; width: 4px; height: 4px; border-radius: 50%; background: var(--topic-color); }
 .cell.has:hover, .cell.has.sel { border-color: var(--amber); background: rgba(255, 200, 69, .16); }
-.cell .ds { position: absolute; bottom: 3px; left: 0; right: 0; display: flex; justify-content: center; gap: 2px; }
-.cell .ds i { width: 4px; height: 4px; border-radius: 50%; background: var(--c); }
+.cal-legend { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .7rem; margin: .55rem 0 0; padding: 0; list-style: none; }
+.cal-legend li { display: flex; align-items: center; gap: .3rem; color: var(--muted); font-size: .62rem; line-height: 1.2; }
+.cal-legend-swatch { width: .45rem; height: .45rem; flex: none; border-radius: 50%; background: var(--topic-color); }
 .cal-detail { padding: .9rem; border-radius: 14px; background: rgba(4, 18, 36, .55); border: 1px solid rgba(150, 205, 255, .12); min-height: 12rem; }
 .cal-detail .d { font: 600 .74rem var(--mono); color: var(--amber); text-transform: uppercase; letter-spacing: .08em; }
 .cal-detail ul { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .55rem; }
 .cal-detail li { display: grid; gap: .1rem; padding-bottom: .5rem; border-bottom: 1px solid rgba(255, 255, 255, .06); }
 .cal-detail li strong { font-size: .88rem; }
-.cal-detail li span { font-size: .72rem; color: var(--muted); display: inline-flex; align-items: center; gap: .35rem; }
-.phases { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
-.phases li { padding: .6rem .7rem; border-radius: 12px; background: rgba(255, 255, 255, .045); border-top: 3px solid var(--c); font-size: .8rem; }
-.phases strong { display: block; font-size: .84rem; }
-.phases span { font: 500 .66rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.cal-detail li span { font-size: .72rem; color: var(--muted); }
+.cal-meeting { display: inline-flex; align-items: center; gap: .3rem; width: max-content; margin-top: .2rem; color: #bfe6ff; font-size: .72rem; text-decoration: none; }
+.cal-meeting:hover { color: #fff; text-decoration: underline; }
+.cal-meeting svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 
 /* ---------- next steps ---------- */
 .kinds { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
@@ -374,22 +369,12 @@ body.scene-ready .sky-fallback { opacity: 0; transition: opacity 1s; }
 .cta-col .ph { font-size: .66rem; font-weight: 500; }
 .chk { margin-top: .5rem; font: 500 .68rem var(--mono); color: var(--amber); }
 
-/* ---------- plan (use case → training) ---------- */
-.pflow { position: relative; padding-top: 1.4rem; }
-.prail { position: absolute; left: 4%; right: 4%; top: 2.05rem; height: 3px; background: rgba(255, 255, 255, .14); border-radius: 3px; overflow: hidden; }
-.prail i { position: absolute; top: 0; bottom: 0; width: 22%; background: linear-gradient(90deg, transparent, var(--amber), transparent); animation: railRun 6s linear infinite; }
-@keyframes railRun { from { left: -22%; } to { left: 100%; } }
-.psteps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .6rem; position: relative; }
-.pstep { display: grid; gap: .45rem; align-content: start; }
-.pstep .pdot { width: 1.3rem; height: 1.3rem; border-radius: 50%; background: #0a2a4f; border: 3px solid var(--amber); margin: 0 auto .5rem; box-shadow: 0 0 0 5px rgba(255, 200, 69, .12); animation: dotLit 6s linear infinite; }
-@keyframes dotLit { 0%, 100% { box-shadow: 0 0 0 5px rgba(255, 200, 69, .12); } 6% { box-shadow: 0 0 0 9px rgba(255, 200, 69, .35), 0 0 22px rgba(255, 200, 69, .9); } 14% { box-shadow: 0 0 0 5px rgba(255, 200, 69, .12); } }
-.pstep .card { padding: .8rem .8rem .9rem; border-radius: 14px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(150, 205, 255, .12); display: grid; gap: .35rem; min-height: 9.5rem; }
-.pstep .pn { font: 600 .7rem var(--mono); color: var(--amber); }
-.pstep .pg { font: 500 .62rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--cyan); }
-.pstep h3 { font-size: .92rem; line-height: 1.2; }
-.pstep .pw { font-size: .72rem; color: var(--muted); }
-.vol { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .08); overflow: hidden; margin-top: auto; }
-.vol i { display: block; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--amber)); border-radius: 3px; }
+/* ---------- next steps ---------- */
+.next-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.next-action { padding: 1.05rem 1.1rem; border-radius: 16px; background: rgba(255, 255, 255, .045); border: 1px solid rgba(150, 205, 255, .12); display: grid; align-content: start; gap: .5rem; }
+.next-action .na-n { font: 600 .7rem var(--mono); color: var(--amber); letter-spacing: .12em; }
+.next-action h3 { font-size: 1.02rem; line-height: 1.22; }
+.next-action p { font-size: .84rem; line-height: 1.45; color: #cfdfee; }
 
 /* ---------- Q&A ---------- */
 .ask { display: flex; align-items: center; gap: .7rem; padding: .8rem 1rem; border-radius: 16px; background: rgba(255, 255, 255, .95); color: #18263a; box-shadow: 0 14px 40px rgba(0, 0, 0, .3); }
@@ -447,7 +432,6 @@ body.no-webgl .sky-fallback { opacity: 1; }
   #stage, #stage.side-right, #stage.side-wide-right { justify-content: center; }
   .courses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .criteria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .psteps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dots { display: none; }
 }
@@ -457,9 +441,15 @@ body.no-webgl .sky-fallback { opacity: 1; }
   .brand .copilot-logo { width: 28px; }
   .where { min-width: 0; } .where .loc { display: none; }
   .people { grid-template-columns: 1fr 1fr; }
-  .routes, .faq, .kinds, .ex-cols, .levels, .why-main, .cal-wrap, .leader { grid-template-columns: 1fr; }
-  .months { grid-template-columns: 1fr; }
+  .routes, .faq, .kinds, .ex-cols, .levels, .why-main, .leader { grid-template-columns: 1fr; }
+  .cal-wrap { grid-template-columns: minmax(0, 1fr) 11rem; gap: .6rem; }
+  .months { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
   .ex-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .cal-wrap { grid-template-columns: 1fr; }
+  .months { grid-template-columns: 1fr; }
+  .next-actions { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
@@ -548,6 +538,12 @@ body.no-webgl .sky-fallback { opacity: 1; }
     lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.3"/></svg>',
     check: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.3 11.2l1.9 1.9 3.4-3.6"/></svg>',
     badge: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9.5" r="5.8"/><path d="M8.6 14.3 7.3 21l4.7-2.4 4.7 2.4-1.3-6.7"/><path d="M9.6 9.6l1.6 1.6 3-3.2"/></svg>',
+    courseBook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5a2 2 0 0 1 2-2H12v15H6.5a2 2 0 0 1-2-2zM19.5 5.5a2 2 0 0 0-2-2H12v15h5.5a2 2 0 0 0 2-2zM12 6v12.5"/></svg>',
+    coursePrompt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4zM14 7.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>',
+    courseChat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h11.5a2 2 0 0 1 2 2v6.8a2 2 0 0 1-2 2H8l-4.5 3v-12a2 2 0 0 1 2-2zM17.5 9h.5a2 2 0 0 1 2 2v7l-3.5-2"/></svg>',
+    courseWord: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6zM14 3.5v4h4M9 11h6M9 14h6M9 17h4"/></svg>',
+    courseSlides: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="13" rx="1.5"/><path d="M12 17.5v3m-4 0h8M8 13l2.2-2.2 2 2 3.8-4"/></svg>',
+    courseOffice: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0M4 12v4a2 2 0 0 0 2 2h2v-7H6a2 2 0 0 0-2 2zm16 0v4a2 2 0 0 1-2 2h-2v-7h2a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="2.3"/><path d="M12 11.8v1.5l1 .7"/></svg>',
     expand: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.3 6V2.3H6M10 2.3h3.7V6M13.7 10v3.7H10M6 13.7H2.3V10"/></svg>',
     grid: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>'
   };
@@ -633,35 +629,44 @@ body.no-webgl .sky-fallback { opacity: 1; }
   ];
 
   var courses = [
-    { tag: 'Kickoff', title: 'Copilot Premium kickoff', len: '1 hour', acc: '#4f9dff', who: 'All licensed users', text: 'This session: what Copilot Premium is, what safe use looks like, the learning path ahead and where to get support.' },
-    { tag: 'Level 100', title: 'Copilot foundations', len: '1 hour', acc: '#33c3f0', who: 'Everyone', text: 'Where Copilot lives, what it is good at, prompting basics, and the Safe AI habits to build from day one.' },
-    { tag: 'Level 100', title: 'Copilot in your apps', len: '1-hour labs', acc: '#ffc845', who: 'Pick the ones you use', text: 'Hands-on labs for Teams and Outlook, Word and PowerPoint, and Excel, with time to try it on your own work.' },
-    { tag: 'Level 200', title: 'Persona-based training', len: '1 hour', acc: '#ee5091', who: 'By persona group', text: 'Sessions built around the work each group actually does, shaped by the use cases you submit.', feature: true },
-    { tag: 'Champions', title: 'Champion Labs', len: 'Train-the-trainer', acc: '#a98bff', who: 'AI Ambassadors & champions', text: 'Deeper labs that equip ambassadors to support their teams and grow a lasting champion community.' },
-    { tag: 'Drop-in', title: 'Office hours', len: '30 minutes', acc: '#7ed38a', who: 'Optional, anyone', text: 'Bring your questions, a refresher topic, or a piece of work you want help applying Copilot to.' },
-    { tag: 'Community', title: 'AI Ambassador Connects', len: 'Monthly', acc: '#ff8fb8', who: 'Open to all', text: 'Demos, discussion and employee feedback on what is working, and what we should change.' },
-    { tag: 'Event', title: 'Prompt-a-thon', len: 'Hands-on event', acc: '#fc7942', who: 'Teams and individuals', text: 'Build and share prompts on real OPG work. The best ones go into the prompt library.' }
+    { title: 'Copilot Fundamentals', icon: 'courseBook', acc: '#33c3f0', text: 'Learn what Copilot can do, where to find it, and how to use it responsibly.' },
+    { title: 'Prompting Like a Pro', icon: 'coursePrompt', acc: '#c7e995', text: 'Write clear prompts, add context, and refine results for more useful responses.' },
+    { title: 'Copilot in Teams & Outlook', icon: 'courseChat', acc: '#ffc845', text: 'Summarize meetings and threads, find action items, and draft follow-ups.' },
+    { title: 'Copilot in Word', icon: 'courseWord', acc: '#4f9dff', text: 'Draft, revise, and summarize documents with help from Copilot.' },
+    { title: 'Copilot in PowerPoint', icon: 'courseSlides', acc: '#ee8d72', text: 'Turn ideas and existing content into clear, polished presentations.' },
+    { title: 'Office Hours', icon: 'courseOffice', acc: '#7ed38a', text: 'Bring questions and real tasks for guided, hands-on support.' }
   ];
 
-  // Illustrative schedule only: final dates come from the AI Ambassadors team.
-  var TRACKS = {
-    kickoff: ['Kickoff', '#4f9dff'], l100: ['Level 100 foundations', '#33c3f0'], apps: ['Level 100 app labs', '#ffc845'], l200: ['Level 200 persona', '#ee5091'],
-    champion: ['Champion Labs', '#a98bff'], office: ['Office hours', '#7ed38a'], connect: ['Ambassador Connects', '#ffffff'], promptathon: ['Prompt-a-thon', '#fc7942']
+  var meetingUrl = function (suffix) {
+    return 'https://teams.microsoft.com/l/meeting/details?eventId=AAMkADg1ZGI0ZDNlLWQ1YzQtNGFhNy1hMjc4LWMxYzlhNzNmYjIyMgBGAAAAAAA9gNpq_RIiSZLA6S2i6daqBwAQWYFjHHxJR4X_6dyeOgu0AAAAAAENAAAQWYFjHHxJR4X_6dyeOgu0AAaqJK' + suffix + 'AAA%3d';
   };
-  var S = function (date, track, title, time) { return { date: date, track: track, title: title, time: time }; };
+  var calendarTopics = {
+    kickoff: { label: 'Premium Kickoff', color: '#f4c35d' },
+    fundamentals: { label: 'Fundamentals', color: '#69b8e9' },
+    prompting: { label: 'Prompting', color: '#b39af4' },
+    teamsOutlook: { label: 'Teams & Outlook', color: '#65c8b7' },
+    word: { label: 'Word', color: '#81a7ec' },
+    powerpoint: { label: 'PowerPoint', color: '#f1907d' },
+    excel: { label: 'Excel', color: '#87cb91' }
+  };
+  var S = function (date, title, link, topic) { return { date: date, title: title, topic: topic, time: '2:00\u20133:00 PM ET', url: meetingUrl(link) }; };
   var sessions = [
-    S('2027-01-12', 'kickoff', 'Copilot Premium kickoff', '10:00\u201311:00 am'), S('2027-01-13', 'kickoff', 'Copilot Premium kickoff', '1:00\u20132:00 pm'), S('2027-01-14', 'kickoff', 'Copilot Premium kickoff', '11:00 am\u201312:00 pm'),
-    S('2027-01-19', 'champion', 'Champion Lab 1', '1:00\u20132:00 pm'), S('2027-02-09', 'champion', 'Champion Lab 2', '1:00\u20132:00 pm'), S('2027-03-02', 'champion', 'Champion Lab 3', '1:00\u20132:00 pm'),
-    S('2027-01-20', 'l100', 'Copilot foundations', '10:00\u201311:00 am'), S('2027-01-21', 'l100', 'Copilot foundations', '1:00\u20132:00 pm'), S('2027-01-26', 'l100', 'Copilot foundations', '10:00\u201311:00 am'),
-    S('2027-01-28', 'apps', 'Lab \u00b7 Teams & Outlook', '10:00\u201311:00 am'), S('2027-02-02', 'apps', 'Lab \u00b7 Teams & Outlook', '1:00\u20132:00 pm'),
-    S('2027-02-04', 'apps', 'Lab \u00b7 Word & PowerPoint', '10:00\u201311:00 am'), S('2027-02-10', 'apps', 'Lab \u00b7 Word & PowerPoint', '1:00\u20132:00 pm'),
-    S('2027-02-11', 'apps', 'Lab \u00b7 Excel', '10:00\u201311:00 am'), S('2027-02-17', 'apps', 'Lab \u00b7 Excel', '1:00\u20132:00 pm'),
-    S('2027-02-23', 'l200', 'Persona-based training', 'Time to be confirmed'), S('2027-02-25', 'l200', 'Persona-based training', 'Time to be confirmed'), S('2027-03-03', 'l200', 'Persona-based training', 'Time to be confirmed'),
-    S('2027-03-04', 'l200', 'Persona-based training', 'Time to be confirmed'), S('2027-03-09', 'l200', 'Persona-based training', 'Time to be confirmed'), S('2027-03-11', 'l200', 'Persona-based training', 'Time to be confirmed'),
-    S('2027-01-22', 'office', 'Office hours', '12:00\u201312:30 pm'), S('2027-01-29', 'office', 'Office hours', '12:00\u201312:30 pm'), S('2027-02-05', 'office', 'Office hours', '12:00\u201312:30 pm'), S('2027-02-12', 'office', 'Office hours', '12:00\u201312:30 pm'),
-    S('2027-02-19', 'office', 'Office hours', '12:00\u201312:30 pm'), S('2027-02-26', 'office', 'Office hours', '12:00\u201312:30 pm'), S('2027-03-05', 'office', 'Office hours', '12:00\u201312:30 pm'), S('2027-03-12', 'office', 'Office hours', '12:00\u201312:30 pm'),
-    S('2027-01-27', 'connect', 'AI Ambassador Connect', '2:00\u20133:00 pm'), S('2027-02-24', 'connect', 'AI Ambassador Connect', '2:00\u20133:00 pm'), S('2027-03-24', 'connect', 'AI Ambassador Connect', '2:00\u20133:00 pm'),
-    S('2027-03-17', 'promptathon', 'Prompt-a-thon', 'Time to be confirmed')
+    S('2027-01-12', 'M365 Copilot Premium Training Kickoff', 'T7', 'kickoff'),
+    S('2027-01-14', 'M365 Copilot Premium Training Kickoff', 'T9', 'kickoff'),
+    S('2027-01-19', 'M365 Copilot Fundamentals (Masterclass 1)', 'UJ', 'fundamentals'),
+    S('2027-01-20', 'M365 Copilot Fundamentals (Masterclass 1)', 'UK', 'fundamentals'),
+    S('2027-01-21', 'M365 Copilot Fundamentals (Masterclass 1)', 'UL', 'fundamentals'),
+    S('2027-01-26', 'Prompting Like a Pro (Masterclass 2)', 'UM', 'prompting'),
+    S('2027-01-27', 'Prompting Like a Pro (Masterclass 2)', 'UN', 'prompting'),
+    S('2027-01-28', 'Prompting Like a Pro (Masterclass 2)', 'UO', 'prompting'),
+    S('2027-02-01', 'M365 Copilot for Teams & Outlook (Masterclass 3)', 'UP', 'teamsOutlook'),
+    S('2027-02-02', 'M365 Copilot for Teams & Outlook (Masterclass 3)', 'UQ', 'teamsOutlook'),
+    S('2027-02-04', 'M365 Copilot for Word (Masterclass 4)', 'UR', 'word'),
+    S('2027-02-05', 'M365 Copilot for Word (Masterclass 4)', 'US', 'word'),
+    S('2027-02-08', 'M365 Copilot for PowerPoint (Masterclass 5)', 'UT', 'powerpoint'),
+    S('2027-02-09', 'M365 Copilot for PowerPoint (Masterclass 5)', 'UU', 'powerpoint'),
+    S('2027-02-11', 'M365 Copilot for Excel (Masterclass 6)', 'UV', 'excel'),
+    S('2027-02-12', 'M365 Copilot for Excel (Masterclass 6)', 'UW', 'excel')
   ];
   var localDate = function (iso) { var p = iso.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); };
   var on = function (iso) { return sessions.filter(function (s) { return s.date === iso; }); };
@@ -671,13 +676,13 @@ body.no-webgl .sky-fallback { opacity: 1; }
     for (var d = 1; d <= days; d++) {
       var iso = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); var list = on(iso);
       if (!list.length) { cells.push('<span class="cell">' + d + '</span>'); continue; }
-      var tr = list.map(function (s) { return s.track; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
-      cells.push('<button class="cell has" type="button" data-date="' + iso + '" aria-label="' + list.length + ' session' + (list.length > 1 ? 's' : '') + ' on ' + localDate(iso).toLocaleDateString('en-CA', { day: 'numeric', month: 'long' }) + '">' + d + '<span class="ds">' + tr.map(function (t) { return '<i style="--c:' + TRACKS[t][1] + '"></i>'; }).join('') + '</span></button>');
+      var topic = calendarTopics[list[0].topic];
+      cells.push('<button class="cell has" type="button" data-date="' + iso + '" style="--topic-color:' + topic.color + '" aria-label="' + list.length + ' training session' + (list.length > 1 ? 's' : '') + ' on ' + localDate(iso).toLocaleDateString('en-CA', { day: 'numeric', month: 'long' }) + ' for ' + topic.label + '">' + d + '</button>');
     }
     return '<div class="month"><h3>' + first.toLocaleDateString('en-CA', { month: 'long', year: 'numeric' }) + '</h3><div class="dow">' + ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div><div class="grid">' + cells.join('') + '</div></div>';
   };
   var dayDetail = function (iso) {
-    return '<span class="d">' + localDate(iso).toLocaleDateString('en-CA', { weekday: 'long', day: 'numeric', month: 'long' }) + '</span><ul>' + on(iso).map(function (s) { return '<li><strong>' + esc(s.title) + '</strong><span><i class="dot" style="--c:' + TRACKS[s.track][1] + '"></i>' + TRACKS[s.track][0] + ' \u00b7 ' + s.time + '</span></li>'; }).join('') + '</ul>';
+    return '<span class="d">' + localDate(iso).toLocaleDateString('en-CA', { weekday: 'long', day: 'numeric', month: 'long' }) + '</span><ul>' + on(iso).map(function (s) { return '<li><strong>' + esc(s.title) + '</strong><span>' + s.time + '</span><a class="cal-meeting" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">Open meeting details ' + I.out + '</a></li>'; }).join('') + '</ul>';
   };
 
   var faqs = [
@@ -807,18 +812,14 @@ body.no-webgl .sky-fallback { opacity: 1; }
     { id: 'courses', label: 'Course catalogue', place: 'Hydro powerhouse', side: 'wide-right', cls: 'wide',
       html: function () {
         return '<p class="kicker">11 / The curriculum</p><h2>Course <em>Catalogue</em></h2>' +
-          '<p class="sub">Every part of the learning path, and what each one covers.</p>' +
-          '<div class="courses">' + courses.map(function (c) { return '<article class="course' + (c.feature ? ' feature' : '') + '" style="--acc:' + c.acc + '"><div class="ct"><span class="tg">' + c.tag + '</span><span class="ln">' + c.len + '</span></div><h3>' + c.title + '</h3><p>' + c.text + '</p><span class="who">' + c.who + '</span></article>'; }).join('') + '</div>' +
-          '<p class="sub">Start with the foundations, then pick the app labs that match your day. Office hours and the AMA channel are open throughout.</p>';
+          '<div class="courses">' + courses.map(function (c) { return '<article class="course" style="--acc:' + c.acc + '"><div class="course-head"><span class="course-icon" aria-hidden="true">' + I[c.icon] + '</span><h3>' + c.title + '</h3></div><p>' + c.text + '</p></article>'; }).join('') + '</div>';
       } },
     { id: 'calendar', label: 'Training calendar', place: 'Solar field \u00b7 Afternoon', side: 'wide-left', cls: 'wide',
       html: function () {
-        var counts = {}; sessions.forEach(function (s) { counts[s.track] = (counts[s.track] || 0) + 1; });
         return '<p class="kicker">12 / When it happens</p><h2>Training <em>Calendar</em></h2>' +
-          '<ol class="phases"><li style="--c:#4f9dff"><strong>Kickoff &amp; champions</strong><span>January</span></li><li style="--c:#33c3f0"><strong>Level 100 &amp; app labs</strong><span>Late Jan \u2013 mid Feb</span></li><li style="--c:#ee5091"><strong>Level 200 persona training</strong><span>Late Feb \u2013 mid Mar</span></li><li style="--c:#fc7942"><strong>Prompt-a-thon &amp; measure</strong><span>From mid March</span></li></ol>' +
-          '<div class="cal-legend">' + Object.keys(TRACKS).map(function (k) { return '<span><i class="dot" style="--c:' + TRACKS[k][1] + '"></i>' + TRACKS[k][0] + ' <b>' + (counts[k] || 0) + '</b></span>'; }).join('') + '</div>' +
-          '<div class="cal-wrap"><div class="months">' + monthGrid(2027, 0) + monthGrid(2027, 1) + monthGrid(2027, 2) + '</div><div class="cal-detail" aria-live="polite" data-cal-detail>' + dayDetail('2027-01-12') + '</div></div>' +
-          '<p class="note-ph">Illustrative schedule. Final dates, times and registration links will come from the AI Ambassadors team.</p>';
+          '<div class="cal-wrap"><div class="months">' + monthGrid(2027, 0) + monthGrid(2027, 1) + '</div><div class="cal-detail" aria-live="polite" data-cal-detail>' + dayDetail('2027-01-12') + '</div></div>' +
+          '<ul class="cal-legend" aria-label="Training topic legend">' + Object.keys(calendarTopics).map(function (key) { return '<li><span class="cal-legend-swatch" style="--topic-color:' + calendarTopics[key].color + '" aria-hidden="true"></span>' + calendarTopics[key].label + '</li>'; }).join('') + '</ul>' +
+          '<p class="note-ph">All sessions run 2:00–3:00 PM ET. Participants only need to attend one date per training. Select a highlighted date for meeting details.</p>';
       },
       mount: function (el) {
         var first = el.querySelector('[data-date="2027-01-12"]'); if (first) first.classList.add('sel');
@@ -829,7 +830,7 @@ body.no-webgl .sky-fallback { opacity: 1; }
           });
         });
       } },
-    { id: 'nextsteps', label: 'Next steps', place: 'Above the station \u00b7 Golden hour', side: 'wide-right', cls: 'wide',
+    { id: 'nextsteps', label: 'Share a use case', place: 'Above the station \u00b7 Golden hour', side: 'wide-right', cls: 'wide',
       html: function () {
         var crit = [['Feasibility', 'Can Copilot Premium realistically support it?'], ['Efficiency', 'Does it save time, cut manual effort, or speed decisions?'], ['Broad applicability', 'Does it help a whole team or function, not just one person?'], ['Microsoft 365 fit', 'Can it run through Word, PowerPoint, Excel, Outlook, Teams or SharePoint?'], ['Safe AI fit', 'Can it be done within OPG\u2019s Safe AI guidance and data rules?']];
         var good = [['Recap a work-planning meeting', 'Teams transcript to decisions, owners and a drafted follow-up.'], ['Build a status summary', 'Pulls updates from reports, trackers and emails into one view.'], ['Draft a Moments That Matter story', 'Turns team notes into a story in the OPG template.'], ['Summarise employee feedback', 'Turns survey comments and emails into themes and next steps.']];
@@ -841,12 +842,14 @@ body.no-webgl .sky-fallback { opacity: 1; }
           '<div class="criteria">' + crit.map(function (c) { return '<div class="crit"><strong>' + c[0] + '</strong><span>' + c[1] + '</span></div>'; }).join('') + '</div>' +
           '<div class="ex-cols"><div class="ex-col good"><h3>Strong use case examples</h3><ul>' + good.map(function (g) { return '<li><strong>' + g[0] + '</strong> \u2014 ' + g[1] + '</li>'; }).join('') + '</ul></div><div class="ex-col weak"><h3>What makes a use case weak</h3><ul>' + weak.map(function (g) { return '<li><strong>' + g[0] + '</strong> \u2014 ' + g[1] + '</li>'; }).join('') + '</ul><p class="chk">Checklist: repeatable? Inputs available? Clear output? Human review included?</p></div></div>';
       } },
-    { id: 'plan', label: 'From use case to training', place: 'Transmission line \u00b7 Sunset', side: 'wide-left', cls: 'wide',
+    { id: 'plan', label: 'Next steps', place: 'Transmission line \u00b7 Sunset', side: 'wide-left', cls: 'wide',
       html: function () {
-        var steps = [['Ongoing', 'Use cases come in', 'Everyone', 100], ['Date to be confirmed', 'Submissions close', 'Everyone', 100], ['CoE + AI Ambassadors', 'Reviewed against Safe AI and the criteria', 'Review panel', 64], ['1 hour', 'Shortlist workshop', 'Top submitters', 38], ['Leadership review', 'Priorities confirmed', 'OPG leadership', 20], ['Level 200', 'Built into persona training and the prompt library', 'Everyone again', 100]];
-        return '<p class="kicker">14 / How we build it</p><h2>From Your Use Case To <em>The Training</em></h2>' +
-          '<div class="pflow"><div class="prail" aria-hidden="true"><i></i></div><ol class="psteps">' + steps.map(function (s, i) { return '<li class="pstep"><span class="pdot" style="animation-delay:' + (i * 1).toFixed(1) + 's"></span><div class="card"><span class="pn">' + String(i + 1).padStart(2, '0') + '</span><span class="pg">' + s[0] + '</span><h3>' + s[1] + '</h3><span class="pw">' + s[2] + '</span><span class="vol"><i style="width:' + s[3] + '%"></i></span></div></li>'; }).join('') + '</ol></div>' +
-          '<p class="sub">Workshops run for one hour. You only hear about a workshop if your use case is still in. Wins along the way are shared as Moments That Matter stories on the AI portal.</p>';
+        return '<p class="kicker">14 / Your next steps</p><h2>Your <em>Next Steps</em></h2>' +
+          '<div class="next-actions">' +
+          '<article class="next-action"><span class="na-n">01</span><h3>RSVP for one session per topic</h3><p>Choose one date for each training topic. The repeated dates are alternate sessions.</p></article>' +
+          '<article class="next-action"><span class="na-n">02</span><h3>Choose optional office hours</h3><p>Sign up if you would like extra help, have questions, or want to apply Copilot to your work.</p></article>' +
+          '<article class="next-action"><span class="na-n">03</span><h3>Explore and bookmark the Center of Excellence</h3><p>Visit the AI &amp; CoE portal for guidance, recordings, and resources, then bookmark it for easy access.</p></article>' +
+          '</div>';
       } },
     { id: 'qa', label: 'Questions', place: 'Lake Ontario \u00b7 Night', side: 'right', cls: 'mid',
       html: function () {
@@ -863,7 +866,7 @@ body.no-webgl .sky-fallback { opacity: 1; }
     var manual = s.manual.map(function (m, i) { return (i ? '<span class="link"><i style="animation-delay:' + (i * 0.9) + 's"></i></span>' : '') + '<span class="node man"><span>' + m + '</span></span>'; }).join('');
     var col = function (list) { return '<span class="col">' + list.map(function (n) { return '<span class="node">' + appImg(n[0]) + '<span>' + n[1] + '</span></span>'; }).join('') + '</span>'; };
     return '<div class="why-task"><div><span class="lbl">The task</span><h3>' + s.task + '</h3></div><div class="apps">' + s.apps.map(function (a) { return appImg(a); }).join('') + '</div></div>' +
-      '<div class="why-main"><div class="wf"><span class="wf-title">The same workflow, two approaches</span>' +
+      '<div class="why-main"><div class="wf">' +
       '<div class="wf-row is-manual"><span class="wf-lab">Without Copilot<b>' + fmtMin(s.before) + '</b></span><div class="rail">' + manual + '</div></div>' +
       '<div class="wf-row is-auto"><span class="wf-lab">With Copilot Premium<b>' + fmtMin(s.after) + '</b></span><div class="rail">' + col(s.inputs) + '<span class="link"><i></i></span><span class="node cp">' + I.spark + '<span><strong>Copilot Premium</strong>' + s.action + '</span></span><span class="link"><i style="animation-delay:.5s"></i></span>' + col(s.outputs) + '</div></div></div>' +
       '<div class="gain"><span class="fig">' + saved + '%</span><span class="gl">less time on this task</span><p><strong>And better:</strong> ' + s.quality + '</p><span class="est">Illustrative estimate</span></div></div>';
@@ -1722,6 +1725,169 @@ function buildBoats() {
   }
 }
 
+// ---------- plant staff ---------------------------------------------------
+function buildWorkers() {
+  const geo = {
+    torso: new THREE.CylinderGeometry(0.55, 0.68, 1.72, 10),
+    pelvis: new THREE.BoxGeometry(0.96, 0.62, 0.68),
+    head: new THREE.SphereGeometry(0.53, 16, 12),
+    ear: new THREE.SphereGeometry(0.13, 8, 6),
+    nose: new THREE.ConeGeometry(0.1, 0.2, 6),
+    neck: new THREE.CylinderGeometry(0.2, 0.22, 0.3, 10),
+    helmet: new THREE.SphereGeometry(0.6, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2),
+    brim: new THREE.CylinderGeometry(0.69, 0.69, 0.1, 16),
+    upperLeg: new THREE.CylinderGeometry(0.29, 0.23, 1.08, 8),
+    lowerLeg: new THREE.CylinderGeometry(0.23, 0.16, 0.98, 8),
+    upperArm: new THREE.CylinderGeometry(0.24, 0.19, 1.02, 8),
+    lowerArm: new THREE.CylinderGeometry(0.19, 0.14, 0.88, 8),
+    joint: new THREE.SphereGeometry(0.22, 8, 6),
+    hand: new THREE.SphereGeometry(0.16, 8, 6),
+    boot: new THREE.BoxGeometry(0.58, 0.34, 0.82),
+    vestPanel: new THREE.BoxGeometry(0.42, 1.42, 0.09),
+    vestBack: new THREE.BoxGeometry(0.98, 1.42, 0.08),
+    vestStrap: new THREE.BoxGeometry(0.18, 0.46, 0.1),
+    reflective: new THREE.BoxGeometry(0.9, 0.11, 0.1),
+    pocket: new THREE.BoxGeometry(0.25, 0.27, 0.08),
+    belt: new THREE.BoxGeometry(0.98, 0.14, 0.7),
+    radio: new THREE.BoxGeometry(0.2, 0.34, 0.15),
+    shinBand: new THREE.BoxGeometry(0.31, 0.09, 0.035),
+  };
+  const makeMat = (color, roughness) => new THREE.MeshStandardMaterial({ color, roughness });
+  const reflector = makeMat(0xd8dfce, 0.48);
+  const equipment = makeMat(0x263b34, 0.72);
+  const gloves = makeMat(0x323d38, 0.85);
+  const workers = [];
+
+  function addMesh(parent, geometry, material, x, y, z) {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(x, y, z);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    parent.add(mesh);
+    return mesh;
+  }
+
+  function makeWalker(points, options) {
+    const materials = {
+      shirt: makeMat(options.shirt, 0.88),
+      trousers: makeMat(options.trousers, 0.9),
+      vest: makeMat(options.vest, 0.72),
+      helmet: makeMat(options.helmet, 0.56),
+      skin: makeMat(options.skin, 0.82),
+      boots: makeMat(0x27332f, 0.82),
+    };
+    const root = new THREE.Group();
+    const upper = new THREE.Group();
+    upper.position.y = 2.2;
+    root.add(upper);
+    addMesh(upper, geo.pelvis, materials.trousers, 0, 0.2, 0);
+    addMesh(upper, geo.torso, materials.shirt, 0, 1.15, 0);
+    addMesh(upper, geo.belt, equipment, 0, 0.3, 0);
+    addMesh(upper, geo.vestBack, materials.vest, 0, 1.15, -0.47);
+    for (const side of [-1, 1]) {
+      addMesh(upper, geo.vestPanel, materials.vest, side * 0.24, 1.15, 0.48);
+      addMesh(upper, geo.vestStrap, materials.vest, side * 0.31, 1.72, 0.4);
+      addMesh(upper, geo.pocket, equipment, side * 0.28, 1.33, 0.54);
+    }
+    for (const y of [0.8, 1.52]) addMesh(upper, geo.reflective, reflector, 0, y, 0.54);
+    addMesh(upper, geo.neck, materials.skin, 0, 2.18, 0);
+    addMesh(upper, geo.head, materials.skin, 0, 2.75, 0);
+    for (const side of [-1, 1]) addMesh(upper, geo.ear, materials.skin, side * 0.5, 2.76, 0);
+    const nose = addMesh(upper, geo.nose, materials.skin, 0, 2.72, 0.5);
+    nose.rotation.x = Math.PI / 2;
+    addMesh(upper, geo.brim, materials.helmet, 0, 3.2, 0);
+    addMesh(upper, geo.helmet, materials.helmet, 0, 3.22, 0);
+    addMesh(upper, geo.radio, equipment, 0.57, 1.65, 0.32);
+
+    const arms = [];
+    for (const side of [-1, 1]) {
+      const arm = new THREE.Group();
+      arm.position.set(side * 0.74, 1.82, 0);
+      upper.add(arm);
+      addMesh(arm, geo.joint, materials.shirt, 0, 0, 0);
+      addMesh(arm, geo.upperArm, materials.shirt, 0, -0.5, 0);
+      const elbow = new THREE.Group();
+      elbow.position.y = -1;
+      arm.add(elbow);
+      addMesh(elbow, geo.joint, materials.shirt, 0, 0, 0);
+      addMesh(elbow, geo.lowerArm, materials.shirt, 0, -0.43, 0);
+      addMesh(elbow, geo.hand, gloves, 0, -0.91, 0.02);
+      arms.push(arm);
+    }
+
+    const legs = [];
+    for (const side of [-1, 1]) {
+      const leg = new THREE.Group();
+      leg.position.set(side * 0.38, 2.22, 0);
+      root.add(leg);
+      addMesh(leg, geo.upperLeg, materials.trousers, 0, -0.53, 0);
+      const knee = new THREE.Group();
+      knee.position.y = -1.06;
+      leg.add(knee);
+      addMesh(knee, geo.joint, materials.trousers, 0, 0, 0);
+      addMesh(knee, geo.lowerLeg, materials.trousers, 0, -0.48, 0);
+      addMesh(knee, geo.shinBand, reflector, 0, -0.2, 0.17);
+      addMesh(knee, geo.boot, materials.boots, 0, -0.99, 0.16);
+      legs.push({ leg, knee });
+    }
+    root.scale.setScalar(options.scale || 1);
+    scene.add(root);
+
+    const path = points.map(([x, z]) => new THREE.Vector3(x, options.inside ? H0 + 0.3 : terrainH(x, z), z));
+    const curve = new THREE.CatmullRomCurve3(path, false, 'centripetal');
+    const walker = {
+      root, upper, arms, legs, curve, length: curve.getLength(), distance: curve.getLength() * options.offset,
+      direction: 1, speed: options.speed, cadence: options.speed * 3.2, phase: 0, inside: options.inside,
+    };
+    setWalkerPosition(walker);
+    workers.push(walker);
+  }
+
+  makeWalker([[-300, -310], [-300, -128], [-170, -128]], {
+    offset: 0.2, speed: 1.15, scale: 0.98, shirt: 0x345348, trousers: 0x293d35, vest: 0xb9c85d, helmet: 0xd4ad63, skin: 0x9b7058,
+  });
+  makeWalker([[300, -285], [300, -180], [300, -128], [155, -128]], {
+    offset: 0.72, speed: 1.05, scale: 1.02, shirt: 0x40554e, trousers: 0x34433e, vest: 0xc1ca70, helmet: 0xd5d5c6, skin: 0xc28b69,
+  });
+  makeWalker([[-298, -128], [-284, -111], [-260, -101], [-226, -101], [-190, -110], [-174, -128]], {
+    offset: 0.55, speed: 0.95, scale: 0.94, shirt: 0x3b4f4a, trousers: 0x273a34, vest: 0xb7c760, helmet: 0xc4a154, skin: 0x76513f,
+  });
+  makeWalker([[-112, 8], [112, 8]], {
+    inside: true, offset: 0.2, speed: 1.45, scale: 0.98, shirt: 0x344d46, trousers: 0x293b35, vest: 0xb9c85d, helmet: 0xd5d5c6, skin: 0x9b7058,
+  });
+  makeWalker([[112, 11], [-112, 11]], {
+    inside: true, offset: 0.68, speed: 1.35, scale: 1.03, shirt: 0x40554e, trousers: 0x34433e, vest: 0xc1ca70, helmet: 0xd4ad63, skin: 0xc28b69,
+  });
+  return workers;
+}
+
+function setWalkerPosition(walker) {
+  const progress = clamp(walker.distance / walker.length, 0, 1);
+  const point = walker.curve.getPointAt(progress);
+  const tangent = walker.curve.getTangentAt(progress);
+  walker.root.position.set(point.x, walker.inside ? H0 + 0.28 : Math.max(H0 + 0.12, terrainH(point.x, point.z)) - 0.02, point.z);
+  walker.root.rotation.y = Math.atan2(tangent.x * walker.direction, tangent.z * walker.direction);
+}
+
+function animateWorkers(workers, dt, reducedMotion) {
+  if (reducedMotion) return;
+  for (const worker of workers) {
+    worker.distance += worker.speed * dt * worker.direction;
+    if (worker.distance >= worker.length) { worker.distance = worker.length - (worker.distance - worker.length); worker.direction = -1; }
+    else if (worker.distance <= 0) { worker.distance = -worker.distance; worker.direction = 1; }
+    worker.phase += worker.cadence * dt;
+    const step = Math.sin(worker.phase) * 0.46;
+    worker.legs[0].leg.rotation.x = step;
+    worker.legs[1].leg.rotation.x = -step;
+    worker.legs[0].knee.rotation.x = Math.max(0, -step) * 0.65;
+    worker.legs[1].knee.rotation.x = Math.max(0, step) * 0.65;
+    worker.arms[0].rotation.x = -step * 0.62;
+    worker.arms[1].rotation.x = step * 0.62;
+    worker.upper.rotation.z = Math.sin(worker.phase * 0.5) * 0.018;
+    setWalkerPosition(worker);
+  }
+}
+
 // ---------- aviation beacons ---------------------------------------------
 const beacons = [];
 function addBeacon(x, y, z, size = 9) {
@@ -1860,7 +2026,8 @@ const terrain = buildTerrain(); scene.add(terrain); mark('terrain');
 const lake = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), waterMat); lake.rotation.x = -Math.PI / 2; lake.position.set(0, 0, 1200); lake.receiveShadow = true; scene.add(lake);
 const stationParts = buildStation();
 const hall = buildTurbineHall();
-mark('station'); buildAdmin(); buildSwitchyard(); buildDam(); buildSolar(); mark('misc'); buildLines(); mark('lines'); buildTrees(); mark('trees'); buildCity(); buildBoats(); mark('city');
+mark('station'); buildAdmin(); buildSwitchyard(); buildDam(); buildSolar(); mark('misc'); buildLines(); mark('lines'); buildTrees(); mark('trees'); buildCity(); buildBoats();
+const walkers = buildWorkers(); mark('city');
 
 // ---------- camera shots per deck stop --------------------------------------
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -2015,6 +2182,7 @@ function frame() {
   for (const s of hall.spinners) s.rotation.x += dt * 6.2;
   for (const sp of mistSprites) { const u = sp.userData; sp.position.y = u.base.y + Math.sin(t * 0.8 + u.ph) * 2; sp.material.opacity = 0.32 + Math.sin(t * 1.3 + u.ph) * 0.12; }
   for (const b of boats) { const u = b.userData; const a = u.ph + t * u.w; b.position.set(u.c.x + Math.cos(a) * u.r, Math.sin(t * 1.2 + u.ph) * 0.25, u.c.z + Math.sin(a) * u.r * 0.5); b.rotation.y = -a + (u.w > 0 ? 0 : Math.PI); }
+  animateWorkers(walkers, dt, reduced);
   for (const bc of beacons) { const k = bc.material.userData.k || 0; bc.material.opacity = k * (0.35 + 0.65 * Math.max(0, Math.sin(t * 2.4 + bc.userData.ph))); }
   // energy pulses
   if (pulsePoints) { const arr = pulsePoints.geometry.attributes.position.array; for (let i = 0; i < pulses.length; i++) { const p = pulses[i]; p.t = (p.t + p.v * dt) % 1; const v = p.c.getPointAt(p.t); arr[i * 3] = v.x; arr[i * 3 + 1] = v.y; arr[i * 3 + 2] = v.z; } pulsePoints.geometry.attributes.position.needsUpdate = true; }
